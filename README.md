@@ -1,102 +1,114 @@
 # MicroTrop
 
-**Vérification exacte de la robustesse locale des petits réseaux ReLU** · Prototype MT1, révision logicielle 1.1
+MicroTrop calcule la variation maximale de la sortie d’un petit réseau ReLU autour d’une entrée de référence. Le calcul se fait en arithmétique rationnelle sur un polytope. Chaque résultat s’accompagne d’un certificat qu’on peut vérifier sans solveur.
 
-Projet de recherche non qualifié. Ce dépôt vérifie des propriétés de petits MLP ReLU **dans le modèle réel idéal** à paramètres binaires exacts. L’entrée est un polytope rationnel fermé. Le périmètre couvre des données synthétiques exclusivement. Aucun résultat de ce programme n’atteste une exécution PyTorch, un pilote GPU ou un modèle quantifié.
+[Exemples](examples/) · [Format MT1](docs/MT1.md) · [Résultats expérimentaux](docs/MicroTrop-controle-croise.md) · [Licence MIT](LICENSE)
 
-## Contrôle croisé sans solveur
+## Vérifier un certificat
 
-La [fiche v4.4.1](docs/MicroTrop-v4.4.1.md) fixe le projet. Le [contrat MT1](docs/MT1.md) décrit le sous-profil implémenté. Le [rapport du contrôle croisé](docs/MicroTrop-controle-croise.md) documente les corrections, les tests et leurs limites. La [réévaluation précédente](docs/MicroTrop-reevaluation.md) contient le banc initial, les mesures et la littérature. La [première relecture](docs/historique/Relecture-MicroTrop-v4.3.md) porte sur la fiche v4.3.
-
-Le format MT1-P reste identique. Pour deux lectures sur les mêmes octets, installer Python et Node.js. Versions testées sous Linux x86-64, Python 3.12.16 et Node.js v24.24.0. Aucun paquet npm n'est nécessaire.
-
-```sh
-python3 -I -S cross/consensus.py examples/farkas.json examples/farkas.proof.json
-python3 -I -S cross/consensus.py examples/refutation.json examples/refutation.proof.json
-node cross/frame.mjs examples/repetitions.json examples/repetitions.local.proof.json
-```
-
-Le premier résultat doit donner les extrema exacts. Le deuxième est une réfutation sur le polytope. La troisième commande utilise uniquement le lecteur JavaScript. Le superviseur exige deux rapports identiques pour admettre une preuve. Le lecteur Python reste disponible seul.
-
-Pour refaire les nouvelles expériences, choisir l'une de ces commandes et un dossier neuf. La seconde ajoute les lemmes symboliques avec la bibliothèque native Z3 4.13.3.0 et le test de stress au budget relevé. La variable facultative `Z3_LIB` désigne la bibliothèque. Les scripts unitaires de `cross/` sont des outils de laboratoire qui réécrivent leurs résultats par défaut. Utiliser le pilote ci-dessous pour préserver les fichiers fournis.
-
-```sh
-python3 -I -S cross/reproduce.py ../controle-simple
-python3 -I -S cross/reproduce.py ../controle-complet --logic --stress
-```
-
-## Démarrage avec Python seul
-
-À la racine du dossier extrait, avec Python standard. Version testée 3.12.16 sous Linux x86-64. Les commandes de référence emploient `python3`.
+Depuis la racine du dépôt, avec Python 3.12 et sa bibliothèque standard, lancez la commande suivante.
 
 ```sh
 python3 -I -S verifier/check.py examples/farkas.json examples/farkas.proof.json
-python3 -I -S verifier/check.py examples/filtre.json examples/filtre.proof.json
+```
+
+Cet exemple étudie le réseau à deux neurones cachés
+
+$$
+f(x)=\max(0,x-1/2)-2\max(0,x+1/2)+1,\qquad -1\le x\le 1.
+$$
+
+Au point de référence $x_0=0$, la sortie vaut 0. Le minimum $-3/2$ est atteint en $x=1$ et le maximum $1$ en $x=-1/2$. La variation maximale vaut donc **3/2**. Le [rapport complet](examples/farkas.report.json) donne aussi les témoins et le nombre de branches écartées.
+
+Que se passe-t-il si on impose une variation maximale de 1 au même réseau ?
+
+```sh
 python3 -I -S verifier/check.py examples/refutation.json examples/refutation.proof.json
 ```
 
-Le premier exemple doit donner $[-3/2,1]$ et une variation exacte $3/2$. Le deuxième donne une majoration par intervalles égale à 1. Le troisième prouve le dépassement sur le polytope. Un code de sortie 0 indique une preuve acceptée. Lire le champ `verdict` pour distinguer certification et réfutation. Un code 2 signale un refus. Le fichier d’instance est un argument indépendant de la preuve. Pour une nouvelle analyse, il doit être fourni par le demandeur de la vérification.
+Le point $x=1$ suffit à réfuter la borne. Le lecteur renvoie `RÉFUTATION SUR P`. Un code de sortie 0 signifie que la preuve a été acceptée. Consultez le champ `verdict` pour connaître la conclusion.
 
-Test négatif volontaire, le vérificateur doit retourner `INCONCLUSIVE` et sortir avec le code 2.
+| Verdict | Interprétation |
+|---|---|
+| `CERTIFIÉ sous H_P` | La propriété est établie sur le polytope $P$. Une garantie universelle vaut pour les perturbations admissibles si elles appartiennent toutes à $P$. |
+| `RÉFUTATION SUR P` | Un témoin dans $P$ contredit la propriété. Sa réalisabilité dans le système étudié reste à vérifier. |
+| `INCONCLUSIVE` | La vérification n’a pas abouti. |
+| `HORS_DOMAINE` | L’entrée dépasse le domaine admis par le modèle. |
+
+Les deux derniers verdicts donnent le code 2. Pour tester un refus, associez volontairement une instance au certificat d’un autre réseau.
 
 ```sh
 python3 -I -S verifier/check.py examples/annulation.json examples/farkas.proof.json
 ```
 
-Produire de nouvelles preuves vers des noms qui n’existent pas encore. Le producteur refuse d’écraser un fichier existant. Il n’émet aucun verdict positif.
+## Produire une preuve
+
+Préparez une [instance MT1](docs/MT1.md) et choisissez un nom de sortie libre. Conservez votre instance de référence séparément du certificat.
 
 ```sh
 python3 -I -S src/produce.py examples/segment.json ma-preuve.json
 python3 -I -S verifier/check.py examples/segment.json ma-preuve.json
+```
+
+Le producteur découpe le domaine selon le signe des préactivations. Sur chaque cellule, la sortie est affine. Des témoins et des multiplicateurs duaux établissent les extrema. Les certificats de Farkas justifient les branches vides.
+
+L’option `--local` exploite les contraintes de la cellule courante pour éviter des découpages. Sur [un réseau à neurones répétés](examples/repetitions.json), elle ramène l’arbre de 130 569 à 33 nœuds. Sans cette option, l’exemple dépasse le budget par défaut de 100 000 nœuds.
+
+```sh
 python3 -I -S src/produce.py --local examples/repetitions.json preuve-locale.json
 python3 -I -S verifier/check.py examples/repetitions.json preuve-locale.json
 ```
 
-Le mode `--local` justifie certains signes sur la cellule courante, en plus du pré-test de boîte. La version sans cette option fournit la comparaison avec séparation fermée. Sur l’exemple `repetitions`, la limite par défaut de 100 000 nœuds est délibérément insuffisante sans l’option. Le banc de stress fixe explicitement une limite supérieure pour les deux programmes.
+## Domaine de validité
 
-## Contrôle des expériences
+Le profil MT1 traite les poids et biais binaires32 ou binaires64 finis comme des rationnels exacts. La garantie porte sur le réseau réel idéal. Les arrondis d’une exécution sur processeur ou GPU, la quantification et le prétraitement restent hors du certificat.
+
+- **Réseau** — 1 à 4 entrées, jusqu’à 2 couches cachées ReLU, 8 neurones par couche au maximum et 1 à 8 sorties affines.
+- **Domaine** — une boîte rationnelle fermée, éventuellement dégénérée, et jusqu’à 16 contraintes affines supplémentaires. La boîte doit être incluse dans le domaine déclaré.
+- **Requêtes** — `EXACT` pour les extrema, `BOUND` pour une limite de variation, `THRESHOLD` pour une décision scalaire au-dessus d’un seuil strict.
+
+Pour les deux dernières requêtes, une propagation d’intervalles peut suffire. Le champ `variation_kind` distingue alors une majoration d’un maximum atteint.
+
+## Comparer les lecteurs
+
+Le lecteur Python vérifie les identités affines coefficient par coefficient. Le lecteur JavaScript utilise des rationnels construits avec `BigInt` et contrôle la saturation des contraintes au témoin. Le superviseur exige deux rapports identiques.
+
+```sh
+node cross/frame.mjs examples/repetitions.json examples/repetitions.local.proof.json
+python3 -I -S cross/consensus.py examples/farkas.json examples/farkas.proof.json
+```
+
+Les deux lecteurs donnent les mêmes rapports sur les [3 000 certificats synthétiques](results/cross/crosscheck.json) du dépôt. Le [rapport de contrôle croisé](docs/MicroTrop-controle-croise.md) décrit les tests de falsification et les limites de cette comparaison.
+
+## Reproduire les expériences
+
+Les essais ont été exécutés sous Linux x86-64 avec Python 3.12.16 et Node.js v24.24.0. Les deux premières commandes ci-dessous utilisent uniquement Python. La troisième ajoute le lecteur JavaScript, sans paquet npm.
 
 ```sh
 python3 -I -S reproduce.py --integrity
 python3 -m unittest -v tests.test_core
-python3 -m validation.summary
+python3 -I -S cross/reproduce.py ../controle-simple
 ```
 
-La première commande contrôle les sommes de fichiers puis rejoue, dans trois processus Python isolés, deux séries de 1 000 preuves sur les mêmes réseaux et 1 000 preuves de décision sur le même modèle entraîné. Les sommes de contrôle facilitent la détection d’erreurs de copie. Elles supposent un manifeste de référence digne de confiance.
+Le premier script vérifie les empreintes des fichiers puis rejoue les certificats. Les tests couvrent notamment les 2 187 configurations d’une famille de réseaux à une entrée. Pour les expériences suivantes, choisissez des dossiers de sortie qui n’existent pas encore.
 
-La suite standard comprend des tests ciblés, un balayage exhaustif de 2 187 configurations d’un réseau 1D et 1 000 falsifications de la variation annoncée. Elle recrée des preuves et implique donc le producteur. Le lecteur isolé, lui, n’utilise aucun module de production. Une campagne plus longue inclut les comparateurs externes.
+| Expérience | Commande | Dépendances |
+|---|---|---|
+| Contrôle croisé, formules symboliques et stress | `python3 -I -S cross/reproduce.py ../controle-complet --logic --stress` | Python, Node.js, libz3 4.13.3.0 |
+| Campagne initiale, entraînement, SMT, MILP et arrondis | `python3 reproduce.py --full ../nouvelle-campagne` | [Environnement](results/environment.json), [paquets](validation/requirements.txt) et libz3 |
 
-## Recalcul des expériences initiales
+Si nécessaire, indiquez le chemin de la bibliothèque native dans `Z3_LIB`. Les scripts individuels de `cross/` peuvent réécrire les mesures de référence. Le pilote `cross/reproduce.py` utilise un répertoire neuf.
 
-Employer les versions de `results/environment.json` et `validation/requirements.txt` ainsi que libz3 native 4.13.3.0. Si nécessaire, définir `Z3_LIB` vers la bibliothèque dynamique locale. Toutes les dépendances expérimentales doivent déjà être installées. L’exécution ne requiert ni téléchargement ni clé. Les données synthétiques sont générées localement.
+## Documents de recherche
 
-```sh
-python3 reproduce.py --full ../nouvelle-campagne
-```
+- [Spécification v4.4.1](docs/MicroTrop-v4.4.1.md) et [règles du certificat MT1-P](docs/MT1.md)
+- [Évaluation du prototype et comparaison avec la littérature](docs/MicroTrop-reevaluation.md)
+- [Relecture de la v4.3](docs/historique/Relecture-MicroTrop-v4.3.md) et [premier banc d’essai](baseline/)
 
-La commande crée un nouveau dossier et refuse un chemin existant. Elle relance le banc antérieur, les oracles, le contrôle d’arrondi, l’étude synthétique, les tests et la vérification des preuves. Les temps et les compteurs expérimentaux ne font pas partie des théorèmes. L’entraînement et les solveurs externes peuvent varier d’une version ou d’une machine à l’autre. En cas de divergence, conserver la campagne et comparer les instances exportées. Ne pas modifier le résultat de référence pour faire réussir le test.
+## Licence et citation
 
-## Périmètre du profil
+MicroTrop est distribué sous [licence MIT](LICENSE). Conservez l’avis de copyright et le texte de la licence dans les copies ou parties substantielles du logiciel. Les [dépendances externes](THIRD_PARTY_NOTICES.md) conservent leurs licences respectives.
 
-- Une à trois couches affines denses, ReLU entre couches, une à quatre entrées, une à huit sorties et au plus huit lignes par couche. Les poids et biais sont des mots IEEE binaires32 ou binaires64 finis décrits en hexadécimal. Un seul format par instance.
-- Boîte rationnelle, éventuellement dégénérée, augmentée d’au plus seize contraintes affines. Le sous-profil impose que la boîte déclarée soit elle-même incluse dans le domaine. Un polytope inclus dans le domaine peut toujours être présenté avec cette boîte après preuve de l’équivalence de la représentation.
-- Requêtes `EXACT`, `BOUND` et `THRESHOLD`. Centre $f(x_0)$ dans le modèle idéal. Les nombres binaires sont décodés rationnellement. Les certificats d’optimum couvrent tous les extrema à la fois. Les certificats d’intervalles suffisent seulement à certaines bornes et décisions.
-- La condition **H_P** signifie que toutes les perturbations admissibles sont contenues dans le polytope annoncé. L’appartenance d’un témoin à ce polytope ne suffit pas à prouver sa réalisabilité dans un système extérieur.
-- Récurrence flottante, logarithme et rayon font l’objet de bancs numériques ou algébriques distincts. Aucune preuve MT1 ne couvre ces extensions. Une requête inconnue est refusée.
+Si vous utilisez MicroTrop dans un projet ou une publication, merci de citer **PA-TechWorks** et d’indiquer la version utilisée. Cette citation est facultative. Vous pouvez reprendre la référence ci-dessous ou utiliser [CITATION.cff](CITATION.cff).
 
-## Organisation
-
-| Dossier | Contenu |
-|---|---|
-| `src/` | Production de l’arbre et des preuves par découpage exact |
-| `verifier/` | Lecteur indépendant et rejeu par lots, bibliothèque standard |
-| `cross/` | Lecteur JavaScript, superviseur, comparaisons, réfutations et tests symboliques |
-| `results/cross/` | Rapports de la révision 1.1, résultats par preuve, formules SMT et contre-exemples |
-| `examples/` | Instances synthétiques, certificats et comptes rendus |
-| `tests/` | Contrôles d’acceptation, de rejet et de budget |
-| `validation/` | Campagne indépendante SMT et MILP, mesures, démonstration synthétique |
-| `baseline/` | Premier banc Fraction/Z3, conservé pour comparaison et réexécution |
-| `results/` | Données agrégées, résultats par instance, fichiers attendus et preuves JSONL |
-| `docs/` | Spécification, rapport scientifique, règles du format et limites de diffusion |
-
-**Statut de diffusion.** Aucun choix de licence n’a été fait au nom du porteur du projet. Les dépendances externes de validation ne sont pas redistribuées. Voir le relevé de provenance.
+> PA-TechWorks (2026). *MicroTrop* (version 1.1). https://github.com/PA-TechWorks/MicroTrop

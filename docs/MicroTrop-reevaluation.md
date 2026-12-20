@@ -5,7 +5,7 @@ Tout le corpus est synthétique. Le dossier contient les instances, deux modes d
 
 ## 1. Synthèse et notation
 
-**Décision.** Le profil de vérification idéale MT1 justifie un dépôt de recherche après choix de licence. Toute annonce de certification d’une exécution matérielle reste prématurée.  
+**Périmètre.** Les mesures portent sur le réseau réel idéal et ses paramètres binaires exacts.  
 Les deux modes de preuve donnent les mêmes extrema sur 1 000 réseaux. Z3 confirme 8 000 réponses attendues sur ces instances.  
 Le lecteur rejoue les certificats dans un processus sans solveur. Sa correction logicielle n’est pas démontrée mécaniquement.  
 Les tests de réfutation rejettent notamment 1 000 falsifications du maximum annoncé.  
@@ -25,12 +25,12 @@ Les anciennes notes portaient sur une fiche v4.3 sans code. Les nouvelles porten
 | Faisabilité et coût | 3 | **4** | Campagne 1–4D menée à terme et mesures appariées. Les paramètres simples de cette campagne et les petites coupures ne représentent pas toutes les tailles d’entiers. Pas de plafond mémoire dur. |
 | Vérifiabilité | 3 | **4** | Rejeu isolé, instance externe, Farkas, duaux, deux sens, témoins, filtre et signes locaux. Implémentations différentes écrites au cours de la même étude. Relecture tierce et preuve du code encore absentes. |
 | Positionnement scientifique | 2 | **3** | Correspondance algébrique avec une antériorité très proche et mesures nouvelles sur le prototype. Aucun avantage établi contre des outils concurrents exécutés sur des requêtes identiques. |
-| Préparation GitHub | 3 | **3** | Sources, tests, données synthétiques, versions, notices et manifeste livrés. Licence du projet, contrôle d’un dépôt distant et CI hébergée encore ouverts. |
+| Préparation GitHub | 3 | **3** | Sources, tests, données synthétiques, versions et manifeste disponibles. Le dépôt est sous [licence MIT](../LICENSE). Les essais sont locaux. |
 | Réalisme du planning | 2 | **3** | Premier jalon et une partie du noyau général réalisés. Aucun relevé de charge humaine ni preuve que l’intégralité des extensions tiendrait en sept semaines. |
 
 ### Méthode et indépendance
 
-La première revue a bien dissocié le corps de la v4.3 et son journal. La note de première lecture est archivée. La présente réévaluation connaît les corrections précédentes. Elle ne prétend pas refaire une lecture aveugle avec un évaluateur différent. Les affirmations ont été réexaminées par dérivation, tests de réfutation, reproduction des anciennes campagnes et nouveaux programmes. Aucun code de dépôt préexistant de l’auteur n’a été inspecté.
+La [première lecture](../baseline/premiere_lecture.txt) porte sur les sections 1 à 9 et les annexes de la v4.3. Le journal des corrections a été examiné ensuite. Cette seconde étude reprend les calculs, reproduit les expériences et teste le prototype MT1.
 
 **Preuve** signifie ici une déduction sur les objets mathématiques spécifiés. **Exécuté** renvoie à des données du dossier. **Conjecture non prouvée** qualifie une attente de généralisation ou de performance. **Non vérifié** signale une propriété non établie. Les deux programmes ont des fonctions distinctes de décodage, d’intervalle et de calcul des affines. Ils partagent l’arithmétique multiprécision de Python et la définition mathématique de la tâche. Le banc Z3 partage les données d’entrée et encode les ReLU indépendamment de l’arbre. C’est une redondance d’implémentation, avec des modes communs de défaillance possibles.
 
@@ -44,7 +44,7 @@ La première revue a bien dissocié le corps de la v4.3 et son journal. La note 
 | B2 · v4.4 phases 6 et 8 | Attribuer le certificat idéal MT1 à une cible flottante ou quantifiée dépasserait le contrat. | **Contre-exemple reproduit.** Le brut $2^{23}+x$ arrondi en binaire32 et recentré déplace le nominal $1/2$ en 0 et l’entrée $3/2$ en 2. La formule v4.3 mal centrée reste inférieure à 2. Les erreurs réseau seules ne suffisent pas. L’ancienne correction de v4.4 par deux ensembles est valide. | Les requêtes d’exécution sont refusées. H_fp, H_pré, H_log et H_cmp restent des contrats distincts. |
 | B3 · v4.4 phase 7 | « Intérieur relatif non vide » interprété dans l’enveloppe propre de chaque cellule inclut les faces fictives. | **Contre-exemple exécuté et calcul.** Deux copies de ReLU soustraites donnent 0 partout. Les motifs mixtes ne rencontrent que 0 mais portent des pentes $-1,1$. Le singleton a un intérieur relatif dans sa propre enveloppe. Une formule littérale rendrait 1 au lieu de 0 pour Lipschitz. | Imposer l’intérieur dans l’enveloppe affine de $B$. MT1 ne délivre aucun certificat de Lipschitz. C28. |
 
-Il s’agit de limites de revendication ou d’ambiguïtés de spécification. **Aucun faux verdict positif de MT1 n’a été mis en évidence dans les essais décrits.** Cette phrase ne garantit pas qu’il n’en existe aucun.
+Les essais décrits ici n’ont révélé aucun faux verdict positif de MT1. Une preuve de correction du code reste ouverte.
 
 ### Importants
 
@@ -248,9 +248,9 @@ Le filtre tranche les 982 décisions stables. Les 18 autres cas sont exactement 
 
 Le [dépôt cddlib](https://github.com/cddlib/cddlib) porte une étiquette GPL-2.0, [vcpkg](https://vcpkg.io/en/package/cddlib.html) annonce GPL-2.0-or-later et la [licence de pycddlib](https://pycddlib.readthedocs.io/en/latest/license.html) précise v2 ou ultérieure. Vérifier les notices concrètes et le périmètre de redistribution. L’archive ne contient aucun composant de ces projets. Les configurations numériques de comparaison sont documentées dans [SciPy](https://docs.scipy.org/doc/scipy/reference/generated/scipy.optimize.milp.html) et [HiGHS](https://ergo-code.github.io/HiGHS/dev/options/definitions/). Les valeurs par défaut de HiGHS ont également été lues sur l’installation locale.
 
-## 7. Décision de diffusion et prochaines réfutations
+## 7. Diffusion et prochains tests
 
-**Diffusion recommandée.** Démonstrateur MT1 et corpus de vérification idéale, après choix explicite de la licence. Les versions, les preuves, le lecteur, les scripts, les tests et la spécification sont livrés. Aucune création de dépôt public, signature d’auteur, attribution de licence ou publication externe n’a été effectuée. Les vérifications locales ne remplacent pas une CI hébergée ni l’inspection de l’historique d’un futur dépôt.
+Le [dépôt MicroTrop](https://github.com/PA-TechWorks/MicroTrop) regroupe les scripts, les certificats et les jeux de données synthétiques. Le [contrôle croisé](MicroTrop-controle-croise.md) documente la suite des travaux, notamment le second lecteur proposé ci-dessous.
 
 **Jalon d’une semaine.** Les éléments essentiels sont exécutés. Le premier jour visait l’instance externe et les bits, le deuxième l’énumération et l’IBP, le troisième les preuves et les mutations, le quatrième les oracles et le cinquième le rejeu isolé. Le démonstrateur va au-delà du plan 1D. Aucune conclusion de durée humaine ne peut être tirée de cette réalisation.
 

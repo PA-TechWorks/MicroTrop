@@ -2,13 +2,13 @@
 
 **Robustesse locale de petits MLP ReLU · Optimisation rationnelle · Certificats rejouables sans solveur**
 
-Version proposée le 19 décembre 2026 pour publication sur GitHub. Document normatif de recherche. Le profil MT1 ci-dessous délimite ce qui est livré et testé. Aucun statut de logiciel qualifié ni de validation sur matériel n’est revendiqué. Les exemples et le cas d’étude sont exclusivement synthétiques.
+Spécification du 19 décembre 2026. Le profil MT1 décrit les fonctions testées sur des réseaux synthétiques. Les garanties concernent le modèle réel idéal.
 
 [Journal](#0-journal-des-changements) · [Objet](#1-objet) · [Cadre](#2-cadre) · [Garanties](#3-garanties-et-verdicts) · [Architecture](#4-architecture) · [Phases](#5-phases) · [Validation](#6-validation) · [Risques](#7-risques) · [Planning](#8-planning) · [Limites](#9-hors-périmètre) · [Prototype](#prototype-minimal-en-une-semaine)
 
 ## Statut de cette révision
 
-Supplément à la v4.4. Le profil **MT1** possède maintenant un producteur, un lecteur autonome et des essais publiables sur données synthétiques. Le reste de la fiche décrit les objectifs du programme de recherche. Les objectifs ne constituent pas des fonctions déjà disponibles.
+La révision logicielle 1.1 comprend un producteur de certificats, deux lecteurs autonomes et un corpus synthétique. Le tableau distingue les fonctions disponibles des extensions de recherche. Voir les [résultats du contrôle croisé](MicroTrop-controle-croise.md).
 
 | Élément | État du profil exécuté |
 |---|---|
@@ -557,6 +557,7 @@ Le README indique pour chaque fonction son état *spécifiée*, *implémentée*,
 
 ### D.3 Licences et provenance
 
+Le code et la documentation de MicroTrop sont sous [licence MIT](../LICENSE). Les [notices des dépendances](../THIRD_PARTY_NOTICES.md) précisent les versions utilisées pour les expériences.
 Le projet [cddlib](https://github.com/cddlib/cddlib) est diffusé sous GPL. La [documentation de pycddlib](https://pycddlib.readthedocs.io/en/latest/license.html) précise GPL v2 ou ultérieure. Vérifier les en-têtes et textes de chaque version épinglée, ainsi que GMP, les bibliothèques liées, les dépendances de test et les fichiers distribués. Préparer un inventaire distinguant sources, roues binaires, conteneurs et dépendances obtenues séparément. Pour une distribution combinée soumise à la GPL, appliquer la version compatible, joindre les notices, le texte et les moyens requis d’obtenir les sources correspondantes. Examiner les [conditions de la GPL v2](https://spdx.org/licenses/GPL-2.0-only.html), notamment ses sections 1 à 3.
 
 Ne tirer aucune conclusion juridique automatique de la seule présence d’un import. Pour une voie permissive, évaluer la distribution d’une implémentation rationnelle indépendante, sans code GPL incorporé, après contrôle de toutes ses autres dépendances. Une licence séparée du vérificateur requiert sa propre analyse. La décision de licence reste à prendre sur les artefacts réels avant publication.

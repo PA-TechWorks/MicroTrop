@@ -2,9 +2,9 @@
 
 **20 décembre 2026 · Révision logicielle 1.1 · Fiche v4.4.1 · Format MT1-P inchangé**
 
-## 1. Synthèse et décision
+## 1. Résultats
 
-Le profil réel idéal MT1 peut être présenté comme un démonstrateur expérimental de vérification exacte sur polytope.  
+Les lecteurs Python et JavaScript ont vérifié le même corpus de certificats MT1.
 Les deux lecteurs rendent les mêmes rapports sur les 3 000 certificats archivés, y compris les témoins et les 18 réfutations.  
 Les deux modes retrouvent les extrema analytiques des 2 187 réseaux d’une famille finie.  
 Les deux lecteurs rejettent les 3 037 cas invalides et classent les 11 cas hors domaine comme prévu.  
@@ -15,7 +15,7 @@ Aucun certificat MT1 ne couvre le calcul flottant, la quantification, le logarit
 
 ### Appréciation par axe
 
-Notes de jugement, sur 5. Les constats de la réévaluation antérieure restent valables dans leur périmètre. Je conserve les sept notes après réexamen. Le nouveau travail réduit le risque d’une erreur spécifique au lecteur Python, sans établir l’absence d’erreur commune.
+Les notes sur cinq reprennent la grille de la première évaluation. Le second lecteur permet de repérer des erreurs propres à Python. Une erreur commune aux deux implémentations reste possible.
 
 | Axe | Note | Motif déterminant |
 |---|---:|---|
@@ -24,12 +24,12 @@ Notes de jugement, sur 5. Les constats de la réévaluation antérieure restent 
 | Faisabilité et coût | 4 | Trois séries régénérées. Sur un même exemple, deux preuves de 2 096 et 5 056 258 octets donnent le même résultat. Le plafond mémoire reste ouvert. |
 | Vérifiabilité | 4 | Deux arithmétiques rationnelles et deux contrôles d’optimalité, avec obligation d’accord disponible. La revue par une équipe distincte et une preuve formelle du lecteur manquent encore. |
 | Positionnement scientifique | 3 | L’expérience mesure la redondance de deux implémentations sur MT1. Elle n’établit ni priorité théorique ni supériorité sur les outils comparables. La bibliographie documentée dans les rapports précédents n’a pas été réactualisée pour cette itération logicielle. |
-| Publication GitHub | 3 | Code, instances, contrôles et manifeste sont fournis. Le choix de licence appartient au titulaire. La CI hébergée et une publication distante restent ouverts. |
+| Publication GitHub | 3 | Le dépôt contient les sources, les exemples et le manifeste sous [licence MIT](../LICENSE). Les tests ont été exécutés localement. |
 | Planning | 3 | Le second lecteur fonctionne. Aucun relevé ne permet d’estimer avec confiance le coût de la mécanisation complète ou des profils exécutés. |
 
 ### Périmètre et méthode
 
-La première lecture de la v4.3 avant son journal est conservée dans `baseline/premiere_lecture.txt`. Cette itération porte sur la fiche corrigée et sur le code produit depuis cette lecture. Elle connaît les conclusions antérieures. Les anciennes versions sont identifiées dans `docs/historique/`. Les données sont exclusivement synthétiques.
+La [note de première lecture](../baseline/premiere_lecture.txt) précède l’examen du journal de la v4.3. Ce rapport porte sur le prototype corrigé et son corpus synthétique. Les [versions antérieures](historique/) permettent de reproduire les deux défauts décrits au §2.
 
 **Démontré** désigne ci-dessous un argument sur les objets mathématiques. **Exécuté** renvoie aux données obtenues dans cet environnement. **Résultat SMT** désigne une réponse de Z3 à une formule disponible. **Non vérifié** qualifie une propriété absente du protocole. Les attentes de généralisation sont des conjectures non prouvées.
 

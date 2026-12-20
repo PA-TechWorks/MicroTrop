@@ -1,6 +1,6 @@
-# Périmètre de diffusion et dépendances observées
+# Dépendances et licences
 
-Inventaire technique préparatoire. La licence du code original doit être choisie par son titulaire avant l’ouverture d’un dépôt avec droits de réutilisation explicites. Aucun binaire, paquet natif ou code de solveur tiers n’est embarqué ici. Les tests de validation appellent des dépendances installées séparément.
+Le code et la documentation de MicroTrop sont distribués sous [licence MIT](LICENSE). Les outils de validation utilisent des bibliothèques installées séparément. Le dépôt ne contient aucun binaire tiers.
 
 | Composant | Usage | Vérification réalisée |
 |---|---|---|
@@ -14,4 +14,4 @@ Inventaire technique préparatoire. La licence du code original doit être chois
 
 Les formats de preuve utilisent des identités mathématiques connues, avec références dans les documents. Le jeu synthétique est créé par les scripts. Les fichiers de la campagne initiale ont été conservés dans le même projet pour réexécution.
 
-Ce relevé ne constitue pas un audit juridique de redistribution et ne choisit pas de licence au nom de l’auteur. La compilation d’une roue, d’une application liée ou d’un conteneur serait un nouvel artefact à examiner.
+Pour distribuer un environnement préinstallé, vérifiez les notices des versions et des bibliothèques natives incluses.

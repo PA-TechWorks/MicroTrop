@@ -1,0 +1,11 @@
+cff-version: "1.2.0"
+message: "Si vous utilisez MicroTrop dans vos travaux, merci de citer le projet et la version utilisée."
+type: software
+title: "MicroTrop"
+authors:
+  - name: "PA-TechWorks"
+version: "1.1"
+date-released: 2026-12-20
+license: MIT
+repository-code: "https://github.com/PA-TechWorks/MicroTrop"
+url: "https://github.com/PA-TechWorks/MicroTrop"
