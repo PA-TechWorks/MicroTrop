@@ -1,0 +1,35 @@
+{
+  "verdict": "RÉFUTATION SUR P",
+  "property": "INSTABLE prouvé sur P",
+  "profile": "réel idéal MT1",
+  "hypothesis": "H_P : P contient toutes les perturbations admissibles. Les témoins portent sur P.",
+  "instance": "c37e6c57e2782f5c515d81050b51069be2a067577bc3233f3ce720c92a6a5841",
+  "method": "EXACT",
+  "bounds": [
+    [
+      "-3/2",
+      "1"
+    ]
+  ],
+  "nominal": [
+    "0"
+  ],
+  "variation": "3/2",
+  "variation_kind": "maximum atteint",
+  "witnesses": [
+    [
+      [
+        "1"
+      ],
+      [
+        "-1/2"
+      ]
+    ]
+  ],
+  "checks": {
+    "nodes": 7,
+    "leaves": 3,
+    "duals": 6,
+    "farkas": 1
+  }
+}

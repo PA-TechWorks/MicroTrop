@@ -1,0 +1,314 @@
+{
+  "campaign": {
+    "nodes": {
+      "total": 76128,
+      "median": 21.0,
+      "p95": 339,
+      "maximum": 1975
+    },
+    "leaves": {
+      "total": 10828,
+      "median": 3.0,
+      "p95": 47,
+      "maximum": 342
+    },
+    "farkas": {
+      "total": 20170,
+      "median": 3.0,
+      "p95": 99,
+      "maximum": 630
+    },
+    "objectives": {
+      "total": 52624,
+      "median": 13.0,
+      "p95": 253,
+      "maximum": 1314
+    },
+    "bytes": {
+      "total": 7539470,
+      "median": 2363.5,
+      "p95": 31248,
+      "maximum": 194034
+    },
+    "duals": {
+      "total": 32454,
+      "median": 10.0,
+      "p95": 134,
+      "maximum": 720
+    },
+    "produce_ns": {
+      "total": 11391727020,
+      "median": 2189130.5,
+      "p95": 51572063,
+      "maximum": 411309463
+    },
+    "check_ns": {
+      "total": 12116678295,
+      "median": 2648112.5,
+      "p95": 58854121,
+      "maximum": 370576568
+    },
+    "z3_ns": {
+      "total": 46198833620,
+      "median": 12897826.0,
+      "p95": 193412696,
+      "maximum": 1735832841
+    },
+    "queries": {
+      "total": 8000,
+      "median": 8.0,
+      "p95": 10,
+      "maximum": 10
+    },
+    "m": {
+      "total": 1500,
+      "median": 1.5,
+      "p95": 2,
+      "maximum": 2
+    },
+    "loose": {
+      "total": 1320,
+      "median": 1.0,
+      "p95": 2,
+      "maximum": 2
+    }
+  },
+  "costs": {
+    "create_ns": {
+      "total": 9837191376,
+      "median": 1918129.5,
+      "p95": 45246380,
+      "maximum": 304882443
+    },
+    "verify_ns": {
+      "total": 10596554418,
+      "median": 2228919.5,
+      "p95": 47493372,
+      "maximum": 364096117
+    },
+    "combine_ns": {
+      "total": 1622306918,
+      "median": 217788.0,
+      "p95": 7826691,
+      "maximum": 57790969
+    },
+    "no_evidence_ns": {
+      "total": 6181342867,
+      "median": 1541392.0,
+      "p95": 28127379,
+      "maximum": 209748789
+    },
+    "bound_ns": {
+      "total": 20095631536,
+      "median": 3804647.0,
+      "p95": 96554698,
+      "maximum": 649775508
+    },
+    "prune_ns": {
+      "total": 1805424724,
+      "median": 81956.5,
+      "p95": 9793290,
+      "maximum": 66516921
+    },
+    "leaf_ns": {
+      "total": 2928346005,
+      "median": 357916.0,
+      "p95": 12698802,
+      "maximum": 115056549
+    },
+    "farkas_bytes": {
+      "total": 1890956,
+      "median": 137.5,
+      "p95": 9209,
+      "maximum": 68668
+    },
+    "dual_bytes": {
+      "total": 2139478,
+      "median": 325.5,
+      "p95": 9507,
+      "maximum": 70972
+    },
+    "pt_bytes": {
+      "total": 1537891,
+      "median": 262.5,
+      "p95": 7119,
+      "maximum": 45834
+    },
+    "dual_terms": {
+      "total": 101046,
+      "median": 18.0,
+      "p95": 470,
+      "maximum": 2876
+    },
+    "farkas_terms": {
+      "total": 86430,
+      "median": 8.0,
+      "p95": 440,
+      "maximum": 2934
+    },
+    "max_bits": {
+      "total": 14127,
+      "median": 12.0,
+      "p95": 28,
+      "maximum": 38
+    }
+  },
+  "paired": {
+    "local_produce_ns": {
+      "total": 10416214078,
+      "median": 2078611.5,
+      "p95": 46949063,
+      "maximum": 363264070
+    },
+    "local_check_ns": {
+      "total": 10921874964,
+      "median": 2407474.0,
+      "p95": 46096180,
+      "maximum": 318726347
+    },
+    "local_leaves": {
+      "total": 10807,
+      "median": 3.0,
+      "p95": 47,
+      "maximum": 342
+    },
+    "local_nodes": {
+      "total": 55834,
+      "median": 18.5,
+      "p95": 242,
+      "maximum": 1345
+    },
+    "local_bytes": {
+      "total": 6814585,
+      "median": 2295.0,
+      "p95": 27152,
+      "maximum": 172811
+    },
+    "local_objectives": {
+      "total": 52531,
+      "median": 13.0,
+      "p95": 253,
+      "maximum": 1314
+    },
+    "local_farkas": {
+      "total": 0,
+      "median": 0.0,
+      "p95": 0,
+      "maximum": 0
+    },
+    "local_local": {
+      "total": 20135,
+      "median": 3.0,
+      "p95": 99,
+      "maximum": 630
+    },
+    "base_produce_ns": {
+      "total": 10776724331,
+      "median": 2093899.5,
+      "p95": 51715809,
+      "maximum": 394373018
+    },
+    "base_check_ns": {
+      "total": 11741875036,
+      "median": 2486451.0,
+      "p95": 52866853,
+      "maximum": 426760195
+    },
+    "base_leaves": {
+      "total": 10828,
+      "median": 3.0,
+      "p95": 47,
+      "maximum": 342
+    },
+    "base_nodes": {
+      "total": 76128,
+      "median": 21.0,
+      "p95": 339,
+      "maximum": 1975
+    },
+    "base_bytes": {
+      "total": 7539470,
+      "median": 2363.5,
+      "p95": 31248,
+      "maximum": 194034
+    },
+    "base_objectives": {
+      "total": 52624,
+      "median": 13.0,
+      "p95": 253,
+      "maximum": 1314
+    },
+    "base_farkas": {
+      "total": 20170,
+      "median": 3.0,
+      "p95": 99,
+      "maximum": 630
+    },
+    "base_local": {
+      "total": 0,
+      "median": 0.0,
+      "p95": 0,
+      "maximum": 0
+    }
+  },
+  "bound_rescued": 147,
+  "bound_filter": {
+    "EXACT": 747,
+    "IBP": 253
+  },
+  "threshold_filter": {
+    "-": 500,
+    "IBP": 220,
+    "EXACT": 280
+  },
+  "study_labels": {
+    "STABLE non signalé / 0": 882,
+    "STABLE signalé / 1": 78,
+    "INSTABLE prouvé sur P / 0": 11,
+    "INSTABLE prouvé sur P / 1": 7,
+    "STABLE non signalé / 1": 15,
+    "STABLE signalé / 0": 7
+  },
+  "paired_leaves": {
+    "equal": 983,
+    "reduced": 17
+  },
+  "paired_bytes": {
+    "equal": 336,
+    "reduced": 664
+  },
+  "paired_produce_ns": {
+    "increased": 448,
+    "reduced": 552
+  },
+  "paired_check_ns": {
+    "increased": 342,
+    "reduced": 658
+  },
+  "milp": {
+    "status": {
+      "0": 3000
+    },
+    "errors": [
+      38,
+      85,
+      89,
+      630,
+      667,
+      751,
+      913
+    ],
+    "max_err": 1.000000000139778e-06,
+    "infeasible_inputs": 350,
+    "max_input_violation": 2.0364662337410013e-14
+  },
+  "milp_tight": {
+    "status": {
+      "0": 3000
+    },
+    "errors": [],
+    "max_err": 1.000000082740371e-09,
+    "infeasible_inputs": 347,
+    "max_input_violation": 1.1195033304345749e-13
+  }
+}

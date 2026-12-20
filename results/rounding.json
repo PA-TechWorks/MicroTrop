@@ -1,0 +1,12 @@
+{
+  "profile": "sequential",
+  "counts": {
+    "nonzero_errors": 7161,
+    "scalar_checks": 17040,
+    "pairs_per_output": 2000,
+    "float32": 500,
+    "moved_nominal": 917,
+    "float64": 500
+  },
+  "log_checks": 1000
+}

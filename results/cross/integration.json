@@ -1,0 +1,95 @@
+{
+  "optimal": {
+    "code": 0,
+    "verdict": "CERTIFIÉ sous H_P",
+    "info": "EXTREMA EXACTS"
+  },
+  "intervalle": {
+    "code": 0,
+    "verdict": "CERTIFIÉ sous H_P",
+    "info": "BORNE RESPECTÉE"
+  },
+  "depassement": {
+    "code": 0,
+    "verdict": "RÉFUTATION SUR P",
+    "info": "DÉPASSEMENT PROUVÉ"
+  },
+  "mauvaise_instance": {
+    "code": 2,
+    "verdict": "INCONCLUSIVE",
+    "info": "au moins un lecteur refuse ou échoue"
+  },
+  "delai_nul": {
+    "code": 2,
+    "verdict": "INCONCLUSIVE",
+    "info": "délai de lecture écoulé"
+  },
+  "second_lecteur_absent": {
+    "code": 2,
+    "verdict": "INCONCLUSIVE",
+    "info": "Node.js absent"
+  },
+  "desaccord_valeur": {
+    "code": 2,
+    "verdict": "INCONCLUSIVE",
+    "info": "rapports divergents"
+  },
+  "desaccord_verdict": {
+    "code": 2,
+    "verdict": "INCONCLUSIVE",
+    "info": "rapports divergents"
+  },
+  "une_seule_exclusion": {
+    "code": 2,
+    "verdict": "INCONCLUSIVE",
+    "info": "au moins un lecteur refuse ou échoue"
+  },
+  "code_erreur": {
+    "code": 2,
+    "verdict": "INCONCLUSIVE",
+    "info": "au moins un lecteur refuse ou échoue"
+  },
+  "processus_interrompu": {
+    "code": 2,
+    "verdict": "INCONCLUSIVE",
+    "info": "lecteur interrompu"
+  },
+  "reponse_tronquee": {
+    "code": 2,
+    "verdict": "INCONCLUSIVE",
+    "info": "Expecting property name enclosed in double quotes: line 1 column 2 (char 1)"
+  },
+  "non_fini": {
+    "code": 2,
+    "verdict": "HORS_DOMAINE",
+    "info": "instance hors domaine selon les deux lecteurs"
+  },
+  "original_-1": {
+    "code": 0,
+    "verdict": "RÉFUTATION SUR P",
+    "info": "DÉPASSEMENT PROUVÉ"
+  },
+  "faux_zero_-1": {
+    "code": 2,
+    "verdict": "INCONCLUSIVE",
+    "info": "au moins un lecteur refuse ou échoue",
+    "details": [
+      "dualité",
+      "complémentarité"
+    ]
+  },
+  "original_1": {
+    "code": 0,
+    "verdict": "RÉFUTATION SUR P",
+    "info": "DÉPASSEMENT PROUVÉ"
+  },
+  "faux_zero_1": {
+    "code": 2,
+    "verdict": "INCONCLUSIVE",
+    "info": "au moins un lecteur refuse ou échoue",
+    "details": [
+      "dualité",
+      "complémentarité"
+    ]
+  }
+}

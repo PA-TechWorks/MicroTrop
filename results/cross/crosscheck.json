@@ -1,0 +1,46 @@
+{
+  "agreements": 3000,
+  "series": {
+    "base": {
+      "nodes": 76128,
+      "leaves": 10828,
+      "duals": 32454,
+      "farkas": 20170,
+      "equal": 1000,
+      "EXTREMA EXACTS": 1000,
+      "EXACT": 1000,
+      "python_ns": 11062546385,
+      "node_with_ipc_ns": 4905271847
+    },
+    "local": {
+      "nodes": 55834,
+      "leaves": 10807,
+      "duals": 32396,
+      "farkas": 0,
+      "equal": 1000,
+      "EXTREMA EXACTS": 1000,
+      "EXACT": 1000,
+      "python_ns": 10501066051,
+      "node_with_ipc_ns": 4215981842,
+      "implications": 20135
+    },
+    "study": {
+      "nodes": 1156,
+      "leaves": 20,
+      "duals": 40,
+      "farkas": 0,
+      "equal": 1000,
+      "STABLE non signalé": 897,
+      "IBP": 982,
+      "python_ns": 486174939,
+      "node_with_ipc_ns": 412361268,
+      "STABLE signalé": 85,
+      "INSTABLE prouvé sur P": 18,
+      "EXACT": 18
+    }
+  },
+  "python": "3.12.16",
+  "node": "v24.24.0",
+  "checker_python": "3056b6a9575fd16aa2c8f447560be944dc04ff09b321a618eaba2de0d351463e",
+  "checker_node": "8b30ca69e6860b66ea461e451d8c6bcda59fef28b514856c9fcd245037d77094"
+}

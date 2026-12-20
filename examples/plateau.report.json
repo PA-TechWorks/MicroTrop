@@ -1,0 +1,35 @@
+{
+  "verdict": "CERTIFIÉ sous H_P",
+  "property": "STABLE non signalé",
+  "profile": "réel idéal MT1",
+  "hypothesis": "H_P : P contient toutes les perturbations admissibles. Les témoins portent sur P.",
+  "instance": "0f741320b21845a646f40919dc87d5b30be5fca4b894910e11f23ca6a1fc6fc0",
+  "method": "EXACT",
+  "bounds": [
+    [
+      "0",
+      "0"
+    ]
+  ],
+  "nominal": [
+    "0"
+  ],
+  "variation": "0",
+  "variation_kind": "maximum atteint",
+  "witnesses": [
+    [
+      [
+        "1"
+      ],
+      [
+        "1"
+      ]
+    ]
+  ],
+  "checks": {
+    "nodes": 7,
+    "leaves": 4,
+    "duals": 8,
+    "farkas": 0
+  }
+}

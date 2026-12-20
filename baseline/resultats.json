@@ -1,0 +1,25 @@
+{
+  "graine": 440319,
+  "numpy": "2.3.5",
+  "python": "3.12.16",
+  "resultats": {
+    "bits_den_max_sommets_et_sorties": 362,
+    "bits_num_max_sommets_et_sorties": 363,
+    "comparaisons_scalaires": 166666,
+    "dimension_1": 480,
+    "dimension_2": 480,
+    "dimension_3": 480,
+    "erreurs_non_nulles": 90979,
+    "evaluations_float32": 14484,
+    "evaluations_float64": 14524,
+    "feuilles": 10373,
+    "max_feuilles": 128,
+    "reseaux": 1440,
+    "sat": 5760,
+    "sommets_avec_multiplicite": 28482,
+    "sorties": 2160,
+    "sorties_intervalle_strict": 1595,
+    "unsat": 5760
+  },
+  "z3": "4.13.3.0"
+}

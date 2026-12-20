@@ -1,0 +1,15 @@
+test_bits (tests.test_core.Tests.test_bits) ... ok
+test_caps (tests.test_core.Tests.test_caps) ... ok
+test_empty_interior (tests.test_core.Tests.test_empty_interior) ... ok
+test_examples (tests.test_core.Tests.test_examples) ... ok
+test_exhaustive_1d (tests.test_core.Tests.test_exhaustive_1d) ... ok
+test_local (tests.test_core.Tests.test_local) ... ok
+test_mutations_across_corpus (tests.test_core.Tests.test_mutations_across_corpus) ... ok
+test_outside_and_instance_substitution (tests.test_core.Tests.test_outside_and_instance_substitution) ... ok
+test_strict_proof (tests.test_core.Tests.test_strict_proof) ... ok
+test_undecided_filter_cannot_refute (tests.test_core.Tests.test_undecided_filter_cannot_refute) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 30.136s
+
+OK

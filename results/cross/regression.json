@@ -1,0 +1,30 @@
+{
+  "original_2049": {
+    "verdict": "INCONCLUSIVE",
+    "reason": "taille rationnel"
+  },
+  "current_2049": {
+    "status": "INCONCLUSIVE",
+    "reason": "rationnel de preuve trop long",
+    "file_created": false
+  },
+  "original_4500": {
+    "verdict": "INCONCLUSIVE",
+    "reason": "Exceeds the limit (4300 digits) for integer string conversion; use sys.set_int_max_str_digits() to increase the limit"
+  },
+  "current_4500": {
+    "verdict": "CERTIFIÉ sous H_P",
+    "bounds": [
+      [
+        "-3",
+        "3"
+      ],
+      [
+        "-10",
+        "10"
+      ]
+    ],
+    "variation": "10",
+    "nominal_denominator_digits": 4500
+  }
+}

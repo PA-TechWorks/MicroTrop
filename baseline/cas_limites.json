@@ -1,0 +1,24 @@
+{
+  "annulation": {
+    "S": 0,
+    "U": 1,
+    "feuilles_fermees": 4
+  },
+  "reference": {
+    "delta_fp": "33554430/70368727400449",
+    "ancienne_borne": "211106316419067/140737454800898",
+    "variation": "2"
+  },
+  "annulation_binaire32": {
+    "ideal": "1/16777216",
+    "execute": "0"
+  },
+  "hors_contrat_sous_depassement": "contre-exemple reproduit",
+  "rayon": {
+    "lineaire": "1/2 non atteint",
+    "constant": "aucune bascule"
+  },
+  "P_eff": "écart strict sur le losange",
+  "comptage_combinatoire": 65281,
+  "farkas_et_duaux": "8 assertions locales réussies"
+}

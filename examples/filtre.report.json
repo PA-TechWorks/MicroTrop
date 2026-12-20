@@ -1,0 +1,26 @@
+{
+  "verdict": "CERTIFIÉ sous H_P",
+  "property": "BORNE RESPECTÉE",
+  "profile": "réel idéal MT1",
+  "hypothesis": "H_P : P contient toutes les perturbations admissibles. Les témoins portent sur P.",
+  "instance": "5b35eb0354ad022b2f042457318ee7f29171ecc2ae2b23593b667577d3882ea9",
+  "method": "IBP",
+  "bounds": [
+    [
+      "-1",
+      "1"
+    ]
+  ],
+  "nominal": [
+    "0"
+  ],
+  "variation": "1",
+  "variation_kind": "majoration",
+  "witnesses": null,
+  "checks": {
+    "nodes": 1,
+    "leaves": 0,
+    "duals": 0,
+    "farkas": 0
+  }
+}

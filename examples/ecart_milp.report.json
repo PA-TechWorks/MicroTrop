@@ -1,0 +1,37 @@
+{
+  "verdict": "CERTIFIÉ sous H_P",
+  "property": "EXTREMA EXACTS",
+  "profile": "réel idéal MT1",
+  "hypothesis": "H_P : P contient toutes les perturbations admissibles. Les témoins portent sur P.",
+  "instance": "2f7139e33c954290a0dbfee98b78b6e6f1378e8ad3e9703b58a099aa3e107c16",
+  "method": "EXACT",
+  "bounds": [
+    [
+      "-1069/128",
+      "211/128"
+    ]
+  ],
+  "nominal": [
+    "-435/128"
+  ],
+  "variation": "323/64",
+  "variation_kind": "maximum atteint",
+  "witnesses": [
+    [
+      [
+        "-9/8",
+        "1"
+      ],
+      [
+        "1/4",
+        "-3/8"
+      ]
+    ]
+  ],
+  "checks": {
+    "nodes": 16,
+    "leaves": 3,
+    "duals": 6,
+    "farkas": 5
+  }
+}

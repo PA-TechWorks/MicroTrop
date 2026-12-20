@@ -1,0 +1,40 @@
+python3 audit.py
+python3 cas_limites.py
+python3 rayon.py
+python3 -m validation.campaign
+python3 -m validation.export
+
+python3 -m validation.paired
+
+python3 -m validation.costs
+python3 -m validation.milp
+python3 -m validation.milp 1000 1
+python3 -m validation.diagnose
+python3 -m validation.study
+python3 -m validation.rounding
+python3 -m validation.stress
+python3 -m validation.summary
+python3 -I -S verifier/replay.py results/expected.jsonl results/proofs.jsonl exact
+{"accepted": 1000, "duals": 32454, "farkas": 20170, "leaves": 10828, "nodes": 76128}
+python3 -I -S verifier/replay.py results/expected.jsonl results/local_proofs.jsonl exact
+{"accepted": 1000, "duals": 32396, "farkas": 0, "implications": 20135, "leaves": 10807, "nodes": 55834}
+python3 -I -S verifier/replay.py results/study_expected.jsonl results/study_proofs.jsonl study
+{"INSTABLE prouv\u00e9 sur P": 18, "STABLE non signal\u00e9": 897, "STABLE signal\u00e9": 85, "accepted": 1000, "duals": 40, "farkas": 0, "leaves": 20, "nodes": 1156}
+python3 -m unittest -v tests.test_core
+test_bits (tests.test_core.Tests.test_bits) ... ok
+test_caps (tests.test_core.Tests.test_caps) ... ok
+test_empty_interior (tests.test_core.Tests.test_empty_interior) ... ok
+test_examples (tests.test_core.Tests.test_examples) ... ok
+test_exhaustive_1d (tests.test_core.Tests.test_exhaustive_1d) ... ok
+test_local (tests.test_core.Tests.test_local) ... ok
+test_mutations_across_corpus (tests.test_core.Tests.test_mutations_across_corpus) ... ok
+test_outside_and_instance_substitution (tests.test_core.Tests.test_outside_and_instance_substitution) ... ok
+test_strict_proof (tests.test_core.Tests.test_strict_proof) ... ok
+test_undecided_filter_cannot_refute (tests.test_core.Tests.test_undecided_filter_cannot_refute) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 26.270s
+
+OK
+
+Résultats déterministes comparés. Les temps ne sont pas comparés.

@@ -1,0 +1,40 @@
+{
+  "local": {
+    "same": true,
+    "checks": {
+      "nodes": 33,
+      "leaves": 2,
+      "duals": 4,
+      "farkas": 0,
+      "implications": 22
+    },
+    "bounds": [
+      [
+        "0",
+        "64"
+      ]
+    ],
+    "variation": "64",
+    "bytes": 2096,
+    "sha256": "328b24432c72295f0a0611048c6172a1c569b3ce3b37acecb88b22b06c3ca4c5"
+  },
+  "base": {
+    "same": true,
+    "checks": {
+      "nodes": 130569,
+      "leaves": 65281,
+      "duals": 130562,
+      "farkas": 0
+    },
+    "bounds": [
+      [
+        "0",
+        "64"
+      ]
+    ],
+    "variation": "64",
+    "bytes": 5056258,
+    "sha256": "046c331401cf3946294cd53d2810e80a138d2ca3dbb79de2c716034228f68fee"
+  },
+  "global_default_rejected_by_both": true
+}

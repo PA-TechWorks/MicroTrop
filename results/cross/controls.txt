@@ -1,0 +1,81 @@
+reseau_relu_min_sans_saturation
+((a (- 1.0))
+ (b 0.0)
+ (k 0.0)
+ (x (/ 1.0 2.0))
+ (w 0.0)
+ (u 1.0)
+ (v 2.0)
+ (r 0.0)
+ (m 0.0))
+
+reseau_relu_max_sans_saturation
+((a 1.0)
+ (b 0.0)
+ (k 0.0)
+ (x (/ 1.0 2.0))
+ (w 0.0)
+ (u 0.0)
+ (v 1.0)
+ (r 0.0)
+ (m 0.0))
+
+signe_multiplicateur_omis
+((s 0.0)
+ (w (- 1.0))
+ (r 1.0))
+
+Farkas_large
+((s 0.0)
+ (c 0.0))
+
+constante_oubliee
+((v (- 1.0))
+ (s 0.0)
+ (b (- 1.0)))
+
+saturation_oubliee
+((m 0.0)
+ (g 0.0)
+ (y (- 1.0))
+ (k (- 1.0))
+ (p 1.0))
+
+atteinte_oubliee
+((x 1.0)
+ (m 1.0)
+ (l 0.0))
+
+couverture_stricte
+((z 0.0))
+
+seuil_large
+((l 0.0)
+ (x 0.0)
+ (t 0.0))
+
+IBP_refutation
+((l 0.0)
+ (h 1.0)
+ (y 0.0)
+ (t 0.0))
+
+ext_un_seul_arrondi
+((a (/ 1.0 2.0))
+ (b (/ 1.0 2.0))
+ (c 0.0)
+ (d 1.0)
+ (e (/ 1.0 2.0)))
+
+ext_bruit_homothetique
+((t 0.0)
+ (e (- 1.0))
+ (d 2.0))
+
+ext_produit_sans_E
+((a 0.0)
+ (b (- 1.0))
+ (m 0.0)
+ (e 2.0)
+ (p (/ 3.0 2.0))
+ (g (/ 3.0 4.0)))

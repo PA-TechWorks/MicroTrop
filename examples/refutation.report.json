@@ -1,0 +1,35 @@
+{
+  "verdict": "RÉFUTATION SUR P",
+  "property": "DÉPASSEMENT PROUVÉ",
+  "profile": "réel idéal MT1",
+  "hypothesis": "H_P : P contient toutes les perturbations admissibles. Les témoins portent sur P.",
+  "instance": "5408a24865e4d8cfd5227a918f1908ee7f7232b77d004b50fa728251adccb760",
+  "method": "EXACT",
+  "bounds": [
+    [
+      "-3/2",
+      "1"
+    ]
+  ],
+  "nominal": [
+    "0"
+  ],
+  "variation": "3/2",
+  "variation_kind": "maximum atteint",
+  "witnesses": [
+    [
+      [
+        "1"
+      ],
+      [
+        "-1/2"
+      ]
+    ]
+  ],
+  "checks": {
+    "nodes": 7,
+    "leaves": 3,
+    "duals": 6,
+    "farkas": 1
+  }
+}

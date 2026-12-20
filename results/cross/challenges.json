@@ -1,0 +1,35 @@
+{
+  "totals": {
+    "INCONCLUSIVE": 3037,
+    "admis": 4415,
+    "HORS_DOMAINE": 11
+  },
+  "groups": {
+    "corpus_base": 1000,
+    "corpus_local": 1000,
+    "corpus_study": 1000,
+    "positif": 41,
+    "faux": 37,
+    "hors_domaine": 11,
+    "grille_base": 2187,
+    "grille_locale": 2187
+  },
+  "mutations": {
+    "pente_doublee": 715,
+    "Farkas_nul": 447,
+    "branche_absente": 106,
+    "temoin_exterieur": 287,
+    "majorant_non_atteint": 16,
+    "implication_sans_pente": 447,
+    "IBP_seuil_ambigu": 411,
+    "IBP_borne_changee": 494,
+    "IBP_variation": 77
+  },
+  "regenerated": {
+    "base": 1000,
+    "local": 1000,
+    "study": 1000
+  },
+  "long_nominal_denominator": 4500,
+  "producer_oversize": "INCONCLUSIVE, no file"
+}

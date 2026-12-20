@@ -1,0 +1,113 @@
+--- a/src/produce.py
++++ b/src/produce.py
+@@ -13,6 +13,8 @@
+ 
+ ZERO = F(0)
+ ONE = F(1)
++DECIMAL_LIMIT = 10**2048
++NEGATIVE_LIMIT = -(DECIMAL_LIMIT//10)
+ 
+ 
+ class Outside(ValueError):
+@@ -28,10 +30,16 @@
+ 
+ 
+ def rational(x):
++    # Le signe compte dans la limite de 2048 caractères de MT1-P.
++    # Vérifier avant toute conversion décimale, même au-delà de 4300 chiffres.
++    if not NEGATIVE_LIMIT < x.numerator < DECIMAL_LIMIT or x.denominator >= DECIMAL_LIMIT:
++        raise Budget('rationnel de preuve trop long')
+     return [str(x.numerator), str(x.denominator)]
+ 
+ 
+ def unpack(q):
++    if type(q) is not list or len(q)!=2 or not all(type(s) is str and 0<len(s)<=2048 for s in q):
++        raise ValueError('taille rationnel')
+     n, d = q
+     a = F(int(n), int(d))
+     if rational(a) != q:
+@@ -40,7 +48,7 @@
+ 
+ 
+ def read_bits(h, bits):
+-    if bits not in (32, 64) or len(h) != bits // 4:
++    if type(h) is not str or type(bits) is not int or bits not in (32, 64) or len(h) != bits // 4:
+         raise ValueError('taille IEEE')
+     word = int(h, 16)
+     if format(word, '0%dx' % (bits//4)) != h:
+@@ -167,9 +175,15 @@
+         self.local = local
+         self.stats = Counter()
+         self.deadline = time.monotonic_ns() + int(max_seconds * 10**9)
+-        self.max_nodes, self.max_bytes = max_nodes, max_bytes
+-        if set(task) != {'model','format','query','x0','box','D','bits','layers','extra'}:
++        self.max_nodes, self.max_bytes = max_nodes, min(max_bytes, 16777216)
++        if type(task) is not dict or set(task) != {'model','format','query','x0','box','D','bits','layers','extra'}:
+             raise ValueError('schéma')
++        if len(canonical(task)) > 262144:
++            raise Budget('taille instance')
++        if any(type(task[k]) is not list for k in ('layers','box','D','extra','x0','query')):
++            raise ValueError('tableau attendu')
++        if not task['query'] or any(type(r) is not list for k in ('box','D','extra') for r in task[k]):
++            raise ValueError('structure')
+         if task['format'] != 'MT1' or task['model'] != 'REAL_RELU':
+             raise ValueError('profil')
+         self.task = task
+@@ -186,7 +200,8 @@
+         if not (1 <= len(task['layers']) <= 3):
+             raise ValueError('profondeur')
+         for layer in task['layers']:
+-            if not (1 <= len(layer) <= 8) or any(len(row) != width+1 for row in layer):
++            if (type(layer) is not list or not (1 <= len(layer) <= 8)
++                    or any(type(row) is not list or len(row) != width+1 for row in layer)):
+                 raise ValueError('couche')
+             self.net.append([tuple(read_bits(v, task['bits']) for v in row) for row in layer])
+             width = len(layer)
+@@ -342,8 +357,12 @@
+ 
+ 
+ def load_task(raw):
+-    obj = json.loads(raw.decode('ascii'))
+-    if len(raw) > 262144 or raw != canonical(obj):
++    def forbidden(_):
++        raise ValueError('nombre non autorisé')
++    if len(raw) > 262144:
++        raise Budget('taille instance')
++    obj = json.loads(raw.decode('ascii'),parse_float=forbidden,parse_constant=forbidden)
++    if raw != canonical(obj):
+         raise ValueError('instance non canonique')
+     return obj
+ 
+--- a/verifier/check.py
++++ b/verifier/check.py
+@@ -98,6 +98,21 @@
+     return x
+ 
+ 
++def display_nominal(q):
++    """La valeur calculée peut être plus longue que les littéraux MT1-P."""
++    def decimal(n):
++        sign = '-' if n < 0 else ''
++        n = abs(n)
++        parts = []
++        block = 10**500
++        while n >= block:
++            n, low = divmod(n, block)
++            parts.append(str(low).zfill(500))
++        return sign + str(n) + ''.join(reversed(parts))
++    a = decimal(q.numerator)
++    return a if q.denominator == 1 else a + '/' + decimal(q.denominator)
++
++
+ def combination(H, sparse, dim):
+     total = [Fraction()]*(dim+1)
+     last = -1
+@@ -263,7 +278,7 @@
+     return dict(verdict=label, property=status, profile='réel idéal MT1',
+                 hypothesis='H_P : P contient toutes les perturbations admissibles. Les témoins portent sur P.',
+                 instance=doc['sha256'], method='IBP' if filtered else 'EXACT',
+-                bounds=[[str(a), str(b)] for a, b in limits], nominal=list(map(str, nominal)),
++                bounds=[[str(a), str(b)] for a, b in limits], nominal=list(map(display_nominal, nominal)),
+                 variation=str(S), variation_kind='majoration' if filtered else 'maximum atteint',
+                 witnesses=None if filtered else [[list(map(str, x)) for _, x in pair] for pair in best],
+                 checks=counters)

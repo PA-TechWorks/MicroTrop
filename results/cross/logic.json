@@ -1,0 +1,11 @@
+{
+  "z3": "4.13.3.0",
+  "logic": "QF_NRA",
+  "counts": {
+    "premises_sat": 34,
+    "mt1_unsat": 22,
+    "extension_unsat": 12,
+    "negative_control_sat": 13
+  },
+  "queries": 81
+}

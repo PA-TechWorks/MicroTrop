@@ -1,0 +1,13 @@
+{
+  "graine": 4407,
+  "resultats": {
+    "atteint": 51,
+    "infimum_non_atteint": 35,
+    "non_positifs": 72,
+    "positifs": 48,
+    "requetes": 378,
+    "reseaux": 120,
+    "vide": 34
+  },
+  "z3": "4.13.3.0"
+}
